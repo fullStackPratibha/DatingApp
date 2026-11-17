@@ -1,5 +1,6 @@
 using API.Data;
 using API.Interfaces;
+using API.Middleware;
 using API.Service;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -35,6 +36,9 @@ builder.Services.AddScoped<ITokenService, TokenService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+//app.UseDeveloperExceptionPage();  // jb lunch setting me mode development hai tb ye execption developement ki tarah dega agar usako badal kar produnction me kar diya jay toh server error ka response badal jayega
+
+app.UseMiddleware<ExceptionMiddleware>();
 app.UseCors(policy => policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader()
 .WithOrigins("http://localhost:4200", "https://localhost:4200"));
 
