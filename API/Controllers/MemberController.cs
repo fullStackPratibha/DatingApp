@@ -1,29 +1,32 @@
-using API.Data;
 using API.Entities;
+using API.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace API.Controllers;
 
-    public class MemberController(AppDbContext context) : BaseApiController
+[Authorize]
+public class MemberController(IMemberRepository memberRepository) : BaseApiController
 {
-    [AllowAnonymous]
     [HttpGet] //localhost:5001/api/member
-    public async Task<ActionResult<IReadOnlyList<AppUser>>> GetMembers()
+    public async Task<ActionResult<IReadOnlyList<Member>>> GetMembers()
     {
-        var members = await context.Users.ToListAsync();
-        return Ok(members);
+        return Ok(await memberRepository.GetMembersAsync());
     }
-
-    [Authorize]
+    
     [HttpGet("{id}")] //localhost:5001/api/member/{id}
     public async Task<ActionResult<AppUser>> GetMember(string id)
     {
-        var member = await context.Users.FindAsync(id);
+        var member = await memberRepository.GetMemberByIdAsync(id);
         if(member == null) return NotFound();
         return Ok(member);
         
+    }
+
+    [HttpGet("{id}/photos")]
+    public async Task<ActionResult<IReadOnlyList<Photo>>> GetMemberPhoto(string id)
+    {
+        return Ok(await memberRepository.GetPhotoForMemberAsync(id));
     }
 
 }

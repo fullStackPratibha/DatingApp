@@ -7,9 +7,12 @@ public class AppUser
     public string Id {get; set;} = Guid.NewGuid().ToString();
 
     public required string DisplayName {get; set;}
-
+    public string? ImageUrl { get; set; }
     public required string Email {get; set;}
 
     public required byte[] passwordHash {get; set;}
     public  required byte[] passwordSalt {get; set;}
+
+    // Nav Property
+    public Member Member { get; set; } = null!;
 }
