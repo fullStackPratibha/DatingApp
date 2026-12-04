@@ -15,6 +15,7 @@ export class Nav {
   protected creds:any = {}
   private router = inject(Router);
   private toast = inject(ToastService)
+  protected selectedTheme = signal<string>(localStorage.getItem('theme')|| 'Light');
 
   login(){
     this.accountService.login(this.creds).subscribe({

@@ -15,7 +15,7 @@ namespace API.Extensions
                 Email = user.Email,
                 DisplayName = user.DisplayName,
                 Token = token.CreateToken(user),
-                ImageUrl = null
+                ImageUrl = user.ImageUrl
             };
         }
     }
